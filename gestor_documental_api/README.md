@@ -52,7 +52,39 @@ Comprobación: `http://127.0.0.1:8000/api/health/`
 - `GET/POST /api/categories/`
 - `GET/POST /api/templates/`
 - `GET/POST /api/generated-documents/`
+- `POST /api/generated-documents/generate/`
 - `GET /api/health/`
+
+### Generación inicial de actas DOCX
+
+El endpoint de generación recibe una institución activa, una plantilla DOCX
+activa y un objeto `data` con los datos propios de la reunión:
+
+```json
+{
+  "institution": 1,
+  "template": 1,
+  "title": "Acta de consejo directivo",
+  "consecutive": "ACT-2026-001",
+  "data": {
+    "meeting_date": "2026-12-17",
+    "place": "Bogotá",
+    "attendees": ["Nombre de ejemplo"]
+  }
+}
+```
+
+En el DOCX, las variables se escriben como `{{ institution.name }}`,
+`{{ identity.footer_text }}` y `{{ data.meeting_date }}`. Si se configura el
+logo o el membrete como imagen, se pueden insertar con
+`{{ identity.logo }}` y `{{ identity.letterhead }}`; el diseño y la ubicación
+de esas variables deben estar definidos en la plantilla maestra. La respuesta
+incluye el documento generado y se conserva una copia JSON de los datos usados
+para poder rastrear la generación.
+
+Antes de automatizar cada formato de acta, documentar sus campos obligatorios,
+validaciones y variables DOCX a partir de una plantilla maestra aprobada. El
+archivo PEI de referencia no se asume como formato de acta.
 
 Los endpoints requieren autenticación por sesión o token básico de DRF.
 Para el primer prototipo se deja habilitada la autenticación de sesión y básica;

@@ -18,5 +18,13 @@ class GeneratedDocument(models.Model):
     class Meta:
         ordering = ["-created_at"]
 
+        constraints = [
+            models.UniqueConstraint(
+                fields=["institution", "template", "consecutive"],
+                condition=~models.Q(consecutive=""),
+                name="unique_document_consecutive_per_template",
+            )
+        ]
+
     def __str__(self):
         return self.title
